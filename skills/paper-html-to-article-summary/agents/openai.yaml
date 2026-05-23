@@ -1,0 +1,3 @@
+display_name: Paper HTML to Article Summary
+short_description: Convert one paper reading HTML into a formal Chinese monthly-report article summary.
+default_prompt: Convert this paper reading HTML into a single-paper monthly report article summary. Keep the four required sections and use formal Chinese monthly-report prose. In `文章结构`, write natural explanatory entries that describe each major section and how it advances the paper; do not output a heading translation list. In `涉及到的技术概念`, choose the most important concepts rather than padding the list, and explain each concept in the paper's context.

@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.DS_Store
+Thumbs.db
+
+# Local generated report artifacts
+test/
+reports/
+paper-work/
+/.env
+/environment-check.md
+/doctor-report.md
+/examples/environment-check.md
+*.log

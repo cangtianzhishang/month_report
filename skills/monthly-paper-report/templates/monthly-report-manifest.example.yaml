@@ -1,0 +1,22 @@
+month: 2026-05
+report_title: 2026-05 paper reading monthly report
+paper_count: 1
+signature_date: 2026-05-31
+mode: resume
+parallel_papers: 1
+strict_validation: true
+overwrite: false
+
+paths:
+  papers_dir: papers
+  monthly_briefs_index: monthly-briefs-index.md
+  monthly_learning_summary: monthly-learning-summary.md
+  monthly_paper_articles: monthly-paper-articles.md
+  monthly_report: monthly-report.md
+  next_month_plan: next-month-plan.md
+
+papers:
+  - id: example-paper-2026
+    title: Example Paper Title
+    pdf: ./pdfs/example-paper.pdf
+    work_dir: papers/example-paper-2026

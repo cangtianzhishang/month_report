@@ -1,0 +1,3 @@
+display_name: Monthly Paper Learning Summary
+short_description: Synthesize multiple paper monthly briefs into the front-page monthly learning summary.
+default_prompt: Create the monthly learning summary from these paper monthly briefs.

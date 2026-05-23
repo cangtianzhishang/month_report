@@ -1,0 +1,4 @@
+interface:
+  display_name: "Paper PDF to HTML"
+  short_description: "Paper PDF to reading HTML."
+  default_prompt: "Use $paper-pdf-to-html to convert this academic paper PDF into a high-efficiency reading HTML document."

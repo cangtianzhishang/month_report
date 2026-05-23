@@ -1,0 +1,3 @@
+display_name: Monthly Paper Article Assembler
+short_description: Assemble multiple article summaries into the monthly paper body without rewriting.
+default_prompt: Assemble these single-paper article summaries into the monthly paper article body.

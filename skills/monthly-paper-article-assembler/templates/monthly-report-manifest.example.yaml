@@ -1,0 +1,7 @@
+month: 2026-05
+paper_count: 1
+papers:
+  - id: chen-2025-dpcs-sdma
+    work_dir: chen-2025-dpcs-sdma-reading-html
+    article_summary: chen-2025-dpcs-sdma-reading-html/article-summary.md
+    monthly_brief: chen-2025-dpcs-sdma-reading-html/monthly-brief.md

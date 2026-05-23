@@ -1,0 +1,3 @@
+display_name: Monthly Report Assembler
+short_description: Assemble final monthly report Markdown from existing components.
+default_prompt: Assemble the final monthly paper report from the prepared component files.
