@@ -9,13 +9,13 @@ description: Orchestrate the full monthly paper report workflow from multiple PD
 
 This is the top-level orchestration skill for the user's monthly paper report workflow. It does not replace the atomic skills. It coordinates them through a manifest and per-paper status files.
 
-Core rule: use model reasoning only for content-generation steps. Use scripts for inspection, environment checks, extraction, validation, and assembly.
+Core rule: use model reasoning for semantic work: understanding, summarizing, selecting evidence, repairing content, and judging content quality. Use scripts for deterministic work: inspection, environment checks, raw extraction, field validation, ordering, status files, and assembly.
+
+Do not treat "text is present" as proof that the content is usable. Script checks only prove structure. Model review must decide whether the paper understanding, brief, article source material, and article summary are semantically good enough.
 
 ## Runtime
 
 Use a modern Python 3 interpreter for scripts. Do not assume bare `python` is correct on Windows PATH. In Codex Desktop, if `python` is old or points to an unrelated runtime, call `load_workspace_dependencies` and use the bundled Python path.
-
-Required Python packages for the full workflow are `PyYAML`, `pypdf`, and `PyMuPDF`. If a dependency is missing, stop before content generation and install the package in the Python environment used by Codex.
 
 All workflow text artifacts must be UTF-8. Python scripts must read and write text with `encoding="utf-8"`. Avoid passing Chinese document content through PowerShell pipes, here-strings, or shell redirection; write/read files with Python instead.
 
@@ -24,11 +24,16 @@ All workflow text artifacts must be UTF-8. Python scripts must read and write te
 Single-paper content steps:
 
 - `paper-pdf-to-html`: PDF -> `index.html` + `monthly-brief.md`
+- model semantic review: `index.html` -> `reading-review.md`
+- model brief repair/review: `index.html` + `monthly-brief.md` -> reviewed or regenerated `monthly-brief.md` + `monthly-brief-review.md`
+- model source-material selection: extracted draft -> curated `article-summary-input.md` + `article-summary-input-review.md`
 - `paper-html-to-article-summary`: `article-summary-input.md` -> `article-summary.md`
+- model article review: `index.html` + `monthly-brief.md` + `article-summary.md` -> `article-summary-review.md`
 
 Monthly content step:
 
 - `monthly-paper-learning-summary`: `monthly-briefs-index.md` -> `monthly-learning-summary.md`
+- optional model final report review: `monthly-report.md` -> `final-report-review.md`
 
 Deterministic script steps:
 
@@ -49,6 +54,7 @@ Read these when using the skill:
 - `references/workflow-states.md`
 - `references/concurrency-rules.md`
 - `references/quality-gates.md`
+- `references/semantic-review.md`
 
 Use these scripts:
 
@@ -126,16 +132,22 @@ When using parallel workers, each worker must receive exactly one paper and obey
 2. Run `inspect_monthly_report_state.py`.
 3. For each incomplete paper:
    - missing `index.html`: use `paper-pdf-to-html`.
-   - missing or invalid `monthly-brief.md`: run `extract_monthly_brief.py`.
-   - missing `article-summary-input.md`: run `extract_article_inputs.py`.
+   - valid `index.html` but missing or failing `reading-review.md`: run the model reading review in `references/semantic-review.md`.
+   - missing `monthly-brief.md`: run `extract_monthly_brief.py` only to create a draft from `index.html`.
+   - missing, invalid, or low-quality `monthly-brief.md`: use model brief repair/review and write `monthly-brief-review.md`.
+   - missing `article-summary-input.md`: run `extract_article_inputs.py` to create a draft.
+   - missing or failing `article-summary-input-review.md`: use the model to curate the source material and write `article-summary-input-review.md`.
    - missing or invalid `article-summary.md`: use `paper-html-to-article-summary`.
+   - missing or failing `article-summary-review.md`: run the model article summary review in `references/semantic-review.md`; regenerate the summary when the review says `Decision: revise`.
    - run `update_paper_status.py`.
 4. Repeat inspect until all papers are `paper_done`.
 5. Run global serial stages:
    - `collect_monthly_briefs.py`
+   - before `monthly-paper-learning-summary`, review the collected briefs for weak or inconsistent items and repair the affected paper briefs when needed.
    - `monthly-paper-learning-summary`
    - `assemble_articles.py`
    - `assemble_report.py`
+   - optionally run a model final report review and write `final-report-review.md`; do not rewrite assembled sections unless the user asks.
 6. Final output is `monthly-report.md`.
 
 ## Parallelism

@@ -53,7 +53,7 @@ $env:PYTHONIOENCODING = "utf-8"
 $skillsRoot = Join-Path $HOME ".codex\skills"
 $skillRoot = Join-Path $skillsRoot "monthly-paper-article-assembler"
 & python (Join-Path $skillRoot "scripts\assemble_articles.py") `
-  --root <report-root> `
+  --root . `
   --out monthly-paper-articles.md
 ```
 

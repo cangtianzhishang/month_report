@@ -45,6 +45,7 @@ PACKAGE_REQUIRED_FILES = [
     "requirements.txt",
     "skills/monthly-paper-report/SKILL.md",
     "skills/monthly-paper-report/scripts/check_environment.py",
+    "skills/monthly-paper-report/references/semantic-review.md",
     "skills/paper-pdf-to-html/SKILL.md",
     "skills/paper-pdf-to-html/scripts/pdf_inventory.py",
     "skills/paper-html-to-article-summary/SKILL.md",

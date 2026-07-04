@@ -9,7 +9,7 @@
 - Windows 下不要用 PowerShell 管道、here-string 或 shell 重定向传递大段中文内容。
 - 依赖必须安装到运行 skill 脚本的同一个 Python 环境中。
 - `reports/`、`doctor-report.md`、`environment-check.md` 是本地生成物，不应提交到仓库。
-- 确定性操作优先使用脚本；论文理解、总结写作等内容生成步骤才使用模型。
+- 确定性操作优先使用脚本；论文理解、总结写作、语义审查和内容修复步骤才使用模型。
 
 ## 首次安装策略
 
@@ -101,7 +101,11 @@ $skillRoot = Join-Path $skillsRoot "monthly-paper-report"
 4. 使用 `monthly-paper-report/scripts/inspect_monthly_report_state.py` 检查状态。
 5. 对每篇未完成论文依次运行：
    - `paper-pdf-to-html`
+   - 阅读 HTML 语义审查，写出 `reading-review.md`
+   - 月报简表语义审查或修复，写出 `monthly-brief-review.md`
+   - 文章总结输入材料审查或修复，写出 `article-summary-input-review.md`
    - `paper-html-to-article-summary`
+   - 单篇文章总结语义审查，写出 `article-summary-review.md`
    - `monthly-paper-report/scripts/update_paper_status.py`
 6. 所有论文为 `paper_done` 后，串行运行：
    - `monthly-paper-learning-summary/scripts/collect_monthly_briefs.py`

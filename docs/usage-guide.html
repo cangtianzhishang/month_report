@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>论文月报 Skill 产物展示</title>
+  <style>
+    :root {
+      --ink: #172026;
+      --muted: #5c6870;
+      --line: #d9e2e8;
+      --paper: #ffffff;
+      --soft: #f5f8fa;
+      --soft-green: #edf6f2;
+      --green: #1f6b57;
+      --blue: #255f8f;
+      --shadow: 0 18px 50px rgba(23, 32, 38, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #fbfcfd;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Arial, sans-serif;
+      line-height: 1.74;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 42px));
+      margin: 0 auto;
+    }
+
+    header {
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(90deg, rgba(251, 252, 253, 0.97), rgba(251, 252, 253, 0.78)),
+        repeating-linear-gradient(0deg, rgba(31, 107, 87, 0.07), rgba(31, 107, 87, 0.07) 1px, transparent 1px, transparent 34px),
+        repeating-linear-gradient(90deg, rgba(37, 95, 143, 0.06), rgba(37, 95, 143, 0.06) 1px, transparent 1px, transparent 34px);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 430px;
+      gap: 42px;
+      align-items: center;
+      min-height: 540px;
+      padding: 58px 0;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--green);
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    h1 {
+      margin: 0 0 20px;
+      font-size: clamp(36px, 5vw, 62px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 760px;
+      margin: 0;
+      color: #38464f;
+      font-size: 18px;
+    }
+
+    .product-list {
+      margin-top: 30px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .product-chip {
+      min-height: 86px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .product-chip strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--ink);
+    }
+
+    .product-chip span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .hero-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-card-head {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      background: #eef3f5;
+      color: #44515a;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .hero-card-body {
+      padding: 20px;
+    }
+
+    .mini-paper {
+      min-height: 360px;
+      padding: 22px;
+      border: 1px solid #dce5ea;
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .mini-paper h2 {
+      margin: 0 0 14px;
+      font-size: 22px;
+      line-height: 1.28;
+    }
+
+    .mini-paper p {
+      margin: 0 0 12px;
+      color: #394850;
+      font-size: 14px;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      border-bottom: 1px solid var(--line);
+      background: rgba(251, 252, 253, 0.94);
+      backdrop-filter: blur(12px);
+    }
+
+    nav .wrap {
+      display: flex;
+      gap: 22px;
+      overflow-x: auto;
+      padding: 12px 0;
+    }
+
+    nav a {
+      flex: 0 0 auto;
+      color: #33434c;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    section {
+      padding: 58px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h2 {
+      margin: 0 0 22px;
+      font-size: 31px;
+      line-height: 1.28;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 24px 0 12px;
+      font-size: 20px;
+      line-height: 1.36;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .showcase {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .label-panel {
+      position: sticky;
+      top: 76px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+
+    .label {
+      display: inline-block;
+      margin-bottom: 10px;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .label-panel h3 {
+      margin-top: 0;
+    }
+
+    .label-panel p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .path {
+      display: block;
+      margin-top: 10px;
+      color: #66737b;
+      font-family: Consolas, "Cascadia Mono", monospace;
+      font-size: 12px;
+      line-height: 1.45;
+      word-break: break-all;
+    }
+
+    .screen {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .screen-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 38px;
+      padding: 0 14px;
+      border-bottom: 1px solid var(--line);
+      background: #eef3f5;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #bec9d0;
+    }
+
+    .screen-title {
+      margin-left: 8px;
+      color: #506069;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .screen-body {
+      padding: 22px;
+    }
+
+    .html-grid {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 18px;
+      min-height: 540px;
+    }
+
+    .html-nav {
+      padding: 14px;
+      border: 1px solid #dbe4ea;
+      border-radius: 8px;
+      background: #f5f8fa;
+    }
+
+    .html-nav div {
+      padding: 9px 0;
+      border-bottom: 1px solid #dce5ea;
+      color: #52616a;
+      font-size: 13px;
+    }
+
+    .html-nav div:last-child {
+      border-bottom: 0;
+    }
+
+    .html-main h3 {
+      margin-top: 0;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .info {
+      padding: 13px;
+      border: 1px solid #dbe4ea;
+      border-radius: 8px;
+      background: #f8fafb;
+      color: #394951;
+      font-size: 13px;
+    }
+
+    .info strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    figure {
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: 230px;
+      object-fit: contain;
+      background: #f7fafb;
+      border-bottom: 1px solid var(--line);
+    }
+
+    figcaption {
+      padding: 12px 14px;
+      color: #46555e;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .paper-preview {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    .paper {
+      min-height: 560px;
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .paper h3 {
+      margin: 0 0 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .paper p {
+      color: #33434c;
+      font-size: 14px;
+    }
+
+    .sub {
+      margin: 18px 0 8px;
+      color: var(--ink);
+      font-weight: 900;
+    }
+
+    .brief {
+      display: grid;
+      gap: 10px;
+    }
+
+    .brief-row {
+      padding: 13px 15px;
+      border: 1px solid #dce5ea;
+      border-radius: 8px;
+      background: #f8fafb;
+    }
+
+    .brief-row strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--green);
+      font-size: 13px;
+    }
+
+    .brief-row span {
+      color: #34444d;
+      font-size: 14px;
+    }
+
+    .monthly {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 20px;
+    }
+
+    .report-page {
+      min-height: 620px;
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .report-page h3 {
+      margin-top: 0;
+    }
+
+    .report-page p {
+      color: #33434c;
+      font-size: 14px;
+    }
+
+    .report-page .number {
+      margin: 24px 0 8px;
+      color: var(--blue);
+      font-weight: 900;
+    }
+
+    .tree {
+      margin: 0;
+      padding: 18px;
+      border-radius: 8px;
+      background: #172329;
+      color: #d9efe7;
+      font-family: Consolas, "Cascadia Mono", monospace;
+      font-size: 13px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+    }
+
+    footer {
+      padding: 36px 0 50px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .showcase,
+      .html-grid,
+      .paper-preview,
+      .monthly {
+        grid-template-columns: 1fr;
+      }
+
+      .product-list,
+      .info-grid,
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .label-panel {
+        position: static;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .wrap {
+        width: min(100% - 24px, 1120px);
+      }
+
+      .hero {
+        min-height: 0;
+        padding: 38px 0;
+      }
+
+      h1 {
+        font-size: 34px;
+      }
+
+      h2 {
+        font-size: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap hero">
+      <div>
+        <p class="eyebrow">论文月报 Skill 产物展示</p>
+        <h1>从论文 PDF 到可复习材料和完整月报</h1>
+        <p class="lead">
+          这个页面只展示产物形态：一篇论文被处理后会留下什么，中间文件长什么样，
+          最后月报正文大概是什么效果。示例来自本地测试论文 DPCS-SDMA。
+        </p>
+        <div class="product-list">
+          <div class="product-chip">
+            <strong>复习 HTML</strong>
+            <span>浓缩论文内容，保留必要图表。</span>
+          </div>
+          <div class="product-chip">
+            <strong>轻量 Brief</strong>
+            <span>为整月学习总结提供概括信息。</span>
+          </div>
+          <div class="product-chip">
+            <strong>单篇总结</strong>
+            <span>写成月报中的正式论文条目。</span>
+          </div>
+          <div class="product-chip">
+            <strong>完整月报</strong>
+            <span>包含月度总结和多篇论文正文。</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <div class="hero-card-head">最终产物效果预览</div>
+        <div class="hero-card-body">
+          <div class="mini-paper">
+            <h2>DPCS-SDMA 论文阅读月报</h2>
+            <p><strong>复习材料：</strong>HTML 页面中包含研究背景、核心问题、作者方法、关键图表、实验结果和不足分析。</p>
+            <p><strong>单篇总结：</strong>按“主要内容、文章结构、技术概念、结论”写成正式中文段落。</p>
+            <p><strong>整体月报：</strong>先给出本月学习总结，再按编号整合每篇论文总结。</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <nav>
+    <div class="wrap">
+      <a href="#html">复习 HTML</a>
+      <a href="#figures">图表产物</a>
+      <a href="#brief">轻量 Brief</a>
+      <a href="#article">单篇总结</a>
+      <a href="#monthly">整体月报</a>
+      <a href="#structure">产物结构</a>
+    </div>
+  </nav>
+
+  <main>
+    <section id="html">
+      <div class="wrap showcase">
+        <aside class="label-panel">
+          <span class="label">产物 01</span>
+          <h3>复习用 HTML 文档</h3>
+          <p>
+            这是最重要的中间产物。它面向“以后自己复习这篇论文”，不是论文全文翻译，也不是逐页截图。
+          </p>
+          <span class="path">papers/&lt;paper-id&gt;/index.html</span>
+        </aside>
+
+        <div class="screen">
+          <div class="screen-head">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="screen-title">DPCS-SDMA 阅读 HTML 示例</span>
+          </div>
+          <div class="screen-body">
+            <div class="html-grid">
+              <aside class="html-nav">
+                <div>论文信息</div>
+                <div>一句话主旨</div>
+                <div>研究背景</div>
+                <div>核心问题</div>
+                <div>作者方法</div>
+                <div>协议流程</div>
+                <div>关键图表</div>
+                <div>实验结果</div>
+                <div>贡献与不足</div>
+              </aside>
+              <article class="html-main">
+                <h3>DPCS-SDMA: An ISAC-Aided MAC Protocol for Flying Ad Hoc Networks</h3>
+                <p>
+                  这篇论文主要研究飞行自组网中的 MAC 接入控制问题。传统 CSMA/CA 在高速移动、大规模 UAV 网络中存在控制帧开销大、隐藏/暴露终端、空间复用不足和接入时延高的问题。
+                </p>
+                <div class="info-grid">
+                  <div class="info">
+                    <strong>作者做了什么</strong>
+                    提出 DPCS-SDMA，把 MIMO-ISAC、反向散射通信、定向物理载波侦听和同波束退避组合成 MAC 协议。
+                  </div>
+                  <div class="info">
+                    <strong>方法为什么有效</strong>
+                    不再把无线信道视为单一共享资源，而是按空间方向判断不同波束上的可用性。
+                  </div>
+                  <div class="info">
+                    <strong>实验效果</strong>
+                    在 200 个 UAV 场景下达到 14.85 Mbps 吞吐量和 72 ms 接入时延。
+                  </div>
+                  <div class="info">
+                    <strong>复习价值</strong>
+                    下次复习时直接看问题、方法、图表、结果和不足，不必重新读完整 PDF。
+                  </div>
+                </div>
+                <p>
+                  HTML 页面会把必要图表放到对应解释附近。例如机制图放在“作者方法”附近，性能曲线放在“实验结果”附近。
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="figures">
+      <div class="wrap showcase">
+        <aside class="label-panel">
+          <span class="label">产物 02</span>
+          <h3>HTML 中保留的关键图表</h3>
+          <p>
+            图表不是全部截取，只保留理解论文必要的部分。下面三张图来自本地测试实际裁剪结果。
+          </p>
+          <span class="path">papers/&lt;paper-id&gt;/assets/*.png</span>
+        </aside>
+
+        <div>
+          <div class="gallery">
+            <figure>
+              <img src="assets/example-fig-01-isac-backscatter.png" alt="ISAC 与反向散射通信图">
+              <figcaption>
+                <strong>机制图：</strong>说明 MIMO-ISAC 与反向散射通信如何帮助 UAV 节点感知位置和身份。
+              </figcaption>
+            </figure>
+            <figure>
+              <img src="assets/example-fig-02-handshake.png" alt="DPCS-SDMA 协议流程图">
+              <figcaption>
+                <strong>流程图：</strong>说明 DPCS-SDMA 的准备、位置修正和数据传输阶段。
+              </figcaption>
+            </figure>
+            <figure>
+              <img src="assets/example-fig-03-throughput-delay.png" alt="吞吐量和接入时延结果图">
+              <figcaption>
+                <strong>结果图：</strong>展示吞吐量和接入时延变化，支撑月报中的效果描述。
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="brief">
+      <div class="wrap showcase">
+        <aside class="label-panel">
+          <span class="label">产物 03</span>
+          <h3>月度汇总用轻量 Brief</h3>
+          <p>
+            这是给整月学习总结用的轻量材料。它只保留概括信息，避免整月总结时重新读取所有长篇总结。
+          </p>
+          <span class="path">papers/&lt;paper-id&gt;/monthly-brief.md</span>
+        </aside>
+
+        <div class="screen">
+          <div class="screen-head">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="screen-title">monthly-brief.md 示例</span>
+          </div>
+          <div class="screen-body">
+            <div class="brief">
+              <div class="brief-row">
+                <strong>标题</strong>
+                <span>DPCS-SDMA: An ISAC-Aided MAC Protocol for Flying Ad Hoc Networks</span>
+              </div>
+              <div class="brief-row">
+                <strong>一句话主旨</strong>
+                <span>论文提出 DPCS-SDMA，通过 MIMO-ISAC、反向散射定位、定向物理载波侦听和同波束退避，在 FANET 中减少 RTS/CTS 控制开销并提高空间复用能力。</span>
+              </div>
+              <div class="brief-row">
+                <strong>研究主题</strong>
+                <span>面向飞行自组网的低时延、高吞吐 MAC 接入协议设计。</span>
+              </div>
+              <div class="brief-row">
+                <strong>主要结果</strong>
+                <span>在 200 个 UAV 场景下 DPCS-SDMA 可达到 14.85 Mbps 吞吐量和 72 ms 接入时延；在 offered load 为 8×10^6 bits 时达到 12.48 Mbps 和 220 ms。</span>
+              </div>
+              <div class="brief-row">
+                <strong>可归入的月报方向</strong>
+                <span>飞行自组网 MAC 协议、通感一体辅助接入控制、空间复用与低时延通信。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="article">
+      <div class="wrap showcase">
+        <aside class="label-panel">
+          <span class="label">产物 04</span>
+          <h3>单篇论文月报总结</h3>
+          <p>
+            这是进入月报正文的正式条目。它不是 brief，而是完整中文段落，结构贴近已有月报样例。
+          </p>
+          <span class="path">papers/&lt;paper-id&gt;/article-summary.md</span>
+        </aside>
+
+        <div class="paper-preview">
+          <article class="paper">
+            <h3>单篇总结结构</h3>
+            <p class="sub">基本信息</p>
+            <p>原文题目、题目翻译、原文作者、文章来源。</p>
+            <p class="sub">一、文章主要介绍内容</p>
+            <p>说明论文研究什么问题，作者提出什么方法，方法如何工作，最后取得什么效果。</p>
+            <p class="sub">二、文章结构</p>
+            <p>按论文自身结构解释：引言、模型/协议设计、关键模块、实验验证、结论等。</p>
+            <p class="sub">三、涉及到的技术概念</p>
+            <p>解释真正影响理解的概念，不只列名词，而是说明该概念在本文中起什么作用。</p>
+            <p class="sub">四、结论</p>
+            <p>总结贡献、适用价值、不足和后续可能方向。</p>
+          </article>
+
+          <article class="paper">
+            <h3>DPCS-SDMA 示例片段</h3>
+            <p>
+              这篇文章主要研究飞行自组网中的 MAC 接入控制问题。飞行自组网由多个无人机节点组成，节点移动速度快，空间位置不断变化，网络拓扑具有明显的动态性。
+            </p>
+            <p>
+              针对上述问题，文章提出了一种名为 DPCS-SDMA 的 MAC 协议，即 directional physical carrier sensing space division multiple access。该协议的核心思想是把空间方向作为信道复用的重要维度，并结合 MIMO-based ISAC、反向散射通信、定向物理载波侦听和同波束内退避机制。
+            </p>
+            <p>
+              仿真结果显示，在 200 个 UAV 竞争信道时，DPCS-SDMA 可达到 14.85 Mbps 吞吐量和 72 ms 接入时延；在 offered load 为 8×10^6 bits 时，协议达到 12.48 Mbps 吞吐量和 220 ms 接入时延。
+            </p>
+            <p>
+              总体来看，这篇论文的价值在于提出了一种面向 FANET 的 MAC 协议设计思路；其工程可用性仍需要在更真实的动态信道、硬件约束和大规模网络环境下继续验证。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="monthly">
+      <div class="wrap showcase">
+        <aside class="label-panel">
+          <span class="label">产物 05</span>
+          <h3>整体月报</h3>
+          <p>
+            多篇论文处理完成后，会形成整月月报。开头是本月学习总结，后面是按编号排列的论文学习总结。
+          </p>
+          <span class="path">monthly-report.md</span>
+        </aside>
+
+        <div class="monthly">
+          <article class="report-page">
+            <h3>月报开头：本月学习总结</h3>
+            <p>
+              本月学习外文文献（中文文献不计入数量）数量（1）篇学习总结附后。
+            </p>
+            <p>
+              本月文献阅读主要围绕飞行自组网中的 MAC 接入控制与低时延空间复用问题展开，重点关注通感一体辅助的节点位置感知、定向物理载波侦听、空间分多址以及同波束竞争控制等内容。
+            </p>
+            <p>
+              通过阅读 DPCS-SDMA 相关论文，重点理解了传统 CSMA/CA 在高动态、大规模 UAV 网络中存在控制帧开销大、隐藏/暴露终端、空间复用不足和接入时延高等问题。
+            </p>
+            <p>签字：2026年5月31日</p>
+          </article>
+
+          <article class="report-page">
+            <h3>月报正文：论文学习总结</h3>
+            <p class="number">1.</p>
+            <p><strong>原文题目：</strong>DPCS-SDMA: An ISAC-Aided MAC Protocol for Flying Ad Hoc Networks</p>
+            <p><strong>题目翻译：</strong>DPCS-SDMA：一种面向飞行自组网的 ISAC 辅助 MAC 协议</p>
+            <p><strong>原文作者：</strong>Jianrui Chen，Jingjing Wang，Lin Bai</p>
+            <p><strong>文章来源：</strong>IEEE Transactions on Vehicular Technology，Vol. 74，No. 8，2025，页码 13308-13313，DOI：10.1109/TVT.2025.3555102</p>
+            <p class="sub">文章总结：</p>
+            <p>一、文章主要介绍内容……</p>
+            <p>二、文章结构……</p>
+            <p>三、涉及到的技术概念……</p>
+            <p>四、结论……</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="structure">
+      <div class="wrap showcase">
+        <aside class="label-panel">
+          <span class="label">产物 06</span>
+          <h3>产物文件结构</h3>
+          <p>
+            这是一次处理后留下的文件形态。每篇论文一个目录，整月汇总文件放在月报根目录。
+          </p>
+        </aside>
+
+        <pre class="tree">my-monthly-report/
+  monthly-learning-summary.md      # 月报开头的本月学习总结
+  monthly-paper-articles.md        # 多篇论文正文拼接结果
+  monthly-report.md                # 最终完整月报
+
+  papers/
+    dpcs-sdma/
+      index.html                   # 复习用 HTML
+      monthly-brief.md             # 月度汇总用轻量信息
+      article-summary.md           # 单篇论文月报总结
+      assets/
+        fig-01-isac-backscatter.png
+        fig-02-handshake.png
+        fig-03-throughput-delay.png</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      示例来自本地测试论文：DPCS-SDMA: An ISAC-Aided MAC Protocol for Flying Ad Hoc Networks。本文档仅展示产物形态。
+    </div>
+  </footer>
+</body>
+</html>

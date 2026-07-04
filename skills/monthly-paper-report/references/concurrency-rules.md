@@ -7,10 +7,14 @@ Parallel work is allowed only for single-paper stages.
 For different papers:
 
 - `paper-pdf-to-html`
+- model reading review -> `reading-review.md`
 - `validate_reading_output.py`
 - `extract_monthly_brief.py`
+- model monthly brief review/repair -> `monthly-brief.md` + `monthly-brief-review.md`
 - `extract_article_inputs.py`
+- model article source-material curation -> `article-summary-input.md` + `article-summary-input-review.md`
 - `paper-html-to-article-summary`
+- model article summary review -> `article-summary-review.md`
 - `update_paper_status.py`
 
 ## Always Serial
@@ -18,9 +22,11 @@ For different papers:
 Only the controller may run these global stages:
 
 - `collect_monthly_briefs.py`
+- cross-paper brief semantic review before monthly learning summary
 - `monthly-paper-learning-summary`
 - `assemble_articles.py`
 - `assemble_report.py`
+- final report semantic review
 
 ## Worker Write Boundary
 

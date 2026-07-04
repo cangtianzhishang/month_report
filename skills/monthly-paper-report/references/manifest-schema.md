@@ -25,10 +25,10 @@ paths:
   next_month_plan: next-month-plan.md
 
 papers:
-  - id: example-paper-2026
-    title: Example Paper Title
-    pdf: ./pdfs/example-paper.pdf
-    work_dir: papers/example-paper-2026
+  - id: chen-2025-dpcs-sdma
+    title: DPCS-SDMA: An ISAC-Aided MAC Protocol for Flying Ad Hoc Networks
+    pdf: ./pdfs/chen-2025-dpcs-sdma.pdf
+    work_dir: papers/chen-2025-dpcs-sdma
 ```
 
 ## Paper Entry
@@ -46,16 +46,24 @@ Usually present:
 Optional explicit paths:
 
 - `index_html`
+- `reading_review`
 - `monthly_brief`
+- `monthly_brief_review`
 - `article_summary_input`
+- `article_summary_input_review`
 - `article_summary`
+- `article_summary_review`
 
 If explicit paths are omitted, the orchestrator derives them from `work_dir`:
 
 - `index.html`
+- `reading-review.md`
 - `monthly-brief.md`
+- `monthly-brief-review.md`
 - `article-summary-input.md`
+- `article-summary-input-review.md`
 - `article-summary.md`
+- `article-summary-review.md`
 - `status.json`
 
 ## Global Paths

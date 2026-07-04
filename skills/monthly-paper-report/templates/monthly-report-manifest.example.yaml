@@ -16,7 +16,7 @@ paths:
   next_month_plan: next-month-plan.md
 
 papers:
-  - id: example-paper-2026
-    title: Example Paper Title
-    pdf: ./pdfs/example-paper.pdf
-    work_dir: papers/example-paper-2026
+  - id: chen-2025-dpcs-sdma
+    title: DPCS-SDMA: An ISAC-Aided MAC Protocol for Flying Ad Hoc Networks
+    pdf: ./pdfs/chen-2025-dpcs-sdma.pdf
+    work_dir: papers/chen-2025-dpcs-sdma

@@ -36,16 +36,17 @@ Use these commands as patterns, replacing the paths as needed:
 
 ```powershell
 $env:PYTHONIOENCODING = "utf-8"
-$skillsRoot = Join-Path $HOME ".codex\skills"
-$contextSkill = Join-Path $skillsRoot "context-management"
 
-& python (Join-Path $contextSkill "scripts\ctx_index.py") `
+$skillsRoot = Join-Path $HOME ".codex\skills"
+$ctxSkill = Join-Path $skillsRoot "context-management"
+
+& python (Join-Path $ctxSkill "scripts\ctx_index.py") `
   --project <report-root> `
   --source "paper-text:<paper-stem>" `
   --file <output-dir>\paper_text_by_page.json `
   --tags "paper,pdf-text,<paper-stem>"
 
-& python (Join-Path $contextSkill "scripts\ctx_search.py") `
+& python (Join-Path $ctxSkill "scripts\ctx_search.py") `
   --project <report-root> `
   --query "contribution protocol result limitation" `
   --source "paper-text:<paper-stem>"

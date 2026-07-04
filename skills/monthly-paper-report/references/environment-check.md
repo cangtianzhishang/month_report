@@ -6,8 +6,6 @@ Run `scripts/check_environment.py` before the monthly workflow does any expensiv
 
 - A modern Python runtime is being used. On this Windows machine, do not trust bare `python` because it may point to unrelated software such as OPNET.
 - PyYAML is importable, so YAML manifests can be loaded.
-- pypdf is importable, so PDF text inventory extraction can run.
-- PyMuPDF is importable when automatic PDF rendering/cropping support is needed.
 - Required skills and deterministic scripts exist.
 - Skill, template, script, manifest, HTML, and Markdown files can be read as UTF-8.
 - Existing outputs do not contain common mojibake markers configured in `check_environment.py`.
@@ -21,7 +19,6 @@ Run `scripts/check_environment.py` before the monthly workflow does any expensiv
 - Do not pass large Chinese text through PowerShell pipelines, here-strings, or shell redirection when it can be written/read by Python directly.
 - If mojibake markers are found, stop the workflow and fix encoding before generating summaries or assembling the report.
 - If Python points to an unexpected runtime, call `load_workspace_dependencies` and use the bundled Python executable.
-- Install missing dependencies with `python -m pip install -r requirements.txt` from the skill-suite repository root. Use the same Python interpreter that will run the skill scripts.
 
 ## Recommended Command
 

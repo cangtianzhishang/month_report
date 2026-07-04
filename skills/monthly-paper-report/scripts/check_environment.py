@@ -14,7 +14,6 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-
 REQUIRED_SKILLS = [
     "paper-pdf-to-html",
     "paper-html-to-article-summary",
@@ -40,6 +39,7 @@ REQUIRED_FILES = [
     "monthly-paper-report/references/workflow-states.md",
     "monthly-paper-report/references/concurrency-rules.md",
     "monthly-paper-report/references/quality-gates.md",
+    "monthly-paper-report/references/semantic-review.md",
     "monthly-paper-report/scripts/check_environment.py",
     "monthly-paper-report/scripts/create_manifest_from_folder.py",
     "monthly-paper-report/scripts/inspect_monthly_report_state.py",
@@ -241,9 +241,6 @@ def check_manifest(result: CheckResult, manifest_path: Path) -> None:
         else:
             seen_ids.add(paper_id)
 
-        pdf = resolve(base, paper.get("pdf"))
-        pdf_exists = bool(pdf and pdf.exists())
-
         work_dir = resolve(base, paper.get("work_dir"))
         if work_dir is None:
             result.error(f"paper {paper_id or idx} missing `work_dir`.")
@@ -254,17 +251,12 @@ def check_manifest(result: CheckResult, manifest_path: Path) -> None:
             seen_work_dirs.add(resolved)
             if work_dir.exists():
                 result.add_ok(f"work_dir exists for {paper_id}: {work_dir}")
-            elif pdf_exists:
-                result.add_ok(f"work_dir not created yet for {paper_id}, but source PDF exists: {work_dir}")
             else:
-                result.warn(f"work_dir does not exist and no usable source PDF was found for {paper_id}: {work_dir}")
+                result.warn(f"work_dir does not exist yet for {paper_id}: {work_dir}")
 
+        pdf = resolve(base, paper.get("pdf"))
         if pdf and not pdf.exists():
             result.warn(f"source PDF path does not exist for {paper_id}: {pdf}")
-        elif pdf:
-            result.add_ok(f"source PDF exists for {paper_id}: {pdf}")
-        elif work_dir is not None and not work_dir.exists():
-            result.error(f"paper {paper_id or idx} has neither an existing work_dir nor a source PDF.")
 
 
 def check_report_tree(result: CheckResult, root: Path) -> None:

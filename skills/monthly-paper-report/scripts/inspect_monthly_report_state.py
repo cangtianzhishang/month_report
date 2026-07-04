@@ -29,14 +29,22 @@ def status_for_paper(base: Path, manifest: dict, paper: dict) -> dict:
 def next_action_for_paper(paper_status: dict) -> str:
     state = paper_status["state"]
     paper_id = paper_status["paper_id"]
-    if state in {"paper_done", "article_summary_ready"}:
+    if state in {"paper_done", "article_summary_review_ready"}:
         return f"{paper_id}: run/update status; ready or nearly ready"
+    if state == "article_summary_ready":
+        return f"{paper_id}: run model article-summary semantic review; revise if needed"
     if state == "article_input_ready":
         return f"{paper_id}: use paper-html-to-article-summary"
+    if state == "article_input_draft_ready":
+        return f"{paper_id}: use model to curate article-summary-input.md and write article-summary-input-review.md"
+    if state == "brief_review_ready":
+        return f"{paper_id}: run extract_article_inputs.py"
     if state == "brief_ready":
-        return f"{paper_id}: run extract_article_inputs.py"
+        return f"{paper_id}: use model to review/repair monthly-brief.md and write monthly-brief-review.md"
+    if state == "reading_review_ready":
+        return f"{paper_id}: validate or create monthly-brief.md, then run model brief review"
     if state == "html_valid":
-        return f"{paper_id}: run extract_article_inputs.py"
+        return f"{paper_id}: run model reading review and write reading-review.md"
     if state == "html_ready":
         return f"{paper_id}: run validate_reading_output.py and extract_monthly_brief.py"
     return f"{paper_id}: use paper-pdf-to-html"
@@ -59,7 +67,7 @@ def inspect(manifest_path: Path) -> dict:
         if not global_outputs.get("monthly_briefs_index"):
             next_actions.append("run collect_monthly_briefs.py")
         elif not global_outputs.get("monthly_learning_summary"):
-            next_actions.append("use monthly-paper-learning-summary")
+            next_actions.append("review collected briefs semantically, repair weak briefs, then use monthly-paper-learning-summary")
         elif not global_outputs.get("monthly_paper_articles"):
             next_actions.append("run assemble_articles.py")
         elif not global_outputs.get("monthly_report"):

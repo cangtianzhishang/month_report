@@ -5,6 +5,7 @@
 核心流程：
 
 - 单篇论文 PDF 生成高效阅读 HTML、必要图表素材和 `monthly-brief.md`。
+- 总控流程对阅读 HTML、月报简表、文章总结输入、单篇文章总结加入模型语义审查，避免只有格式合格但内容空泛。
 - 阅读 HTML 生成单篇论文月报式文章总结 `article-summary.md`。
 - 多篇 `monthly-brief.md` 提炼月报开头的“本月学习总结”。
 - 多篇 `article-summary.md` 按 manifest 顺序确定性拼接。
@@ -40,7 +41,7 @@ monthly-paper-report-skills/
 - `monthly-paper-learning-summary`：多篇 `monthly-brief.md` -> 月报开头“本月学习总结”。
 - `monthly-paper-article-assembler`：按 manifest 顺序拼接多篇 `article-summary.md`。
 - `monthly-report-assembler`：组装最终 `monthly-report.md`。
-- `monthly-paper-report`：总控 skill，负责 manifest、状态检查、断点续跑、串行/并行边界和全流程调度。
+- `monthly-paper-report`：总控 skill，负责 manifest、状态检查、语义审查门、断点续跑、串行/并行边界和全流程调度。
 
 ## 推荐安装方式：零 Python 入口
 
@@ -199,9 +200,13 @@ monthly-report.md
 ```text
 papers/<paper-id>/
   index.html
+  reading-review.md
   monthly-brief.md
+  monthly-brief-review.md
   article-summary-input.md
+  article-summary-input-review.md
   article-summary.md
+  article-summary-review.md
   status.json
 
 monthly-briefs-index.md
